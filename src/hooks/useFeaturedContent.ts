@@ -6,6 +6,10 @@ export type FeaturedContent =
   | { kind: "cycle"; value: PublicCycle }
   | { kind: "event"; value: PublicEvent };
 
+export function featuredFromHighlight(content: FeaturedContent): boolean {
+  return content.kind === "cycle" ? true : content.value.is_highlighted;
+}
+
 export function useFeaturedContent(): FeaturedContent | null {
   const [content, setContent] = useState<FeaturedContent | null>(null);
 

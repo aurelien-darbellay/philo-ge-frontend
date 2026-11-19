@@ -1,6 +1,6 @@
 import { apiAssetUrl } from "../../../api";
 import { Link } from "react-router-dom";
-import { useFeaturedContent } from "../../../hooks/useFeaturedContent";
+import { featuredFromHighlight, useFeaturedContent } from "../../../hooks/useFeaturedContent";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
@@ -39,7 +39,6 @@ export function FeaturedEncounter() {
   let description: string | null;
   let date: string;
   let details: { label: string; speaker: boolean }[];
-  let kindLabel: string;
   let posterDates: string[];
 
   if (featured.kind === "cycle") {
@@ -53,7 +52,6 @@ export function FeaturedEncounter() {
     details = speakers.length > 0
       ? [{ label: speakers.join(", "), speaker: true }]
       : [{ label: `${cycle.events.length} ${text.events}`, speaker: false }];
-    kindLabel = text.cycle;
     posterDates = [cycle.starts_on ?? cycle.created_at, cycle.ends_on]
       .filter((value): value is string => value !== null)
       .map(formatPosterDate);
@@ -65,31 +63,33 @@ export function FeaturedEncounter() {
       { label: event.speakers.map((speaker) => speaker.name).join(", "), speaker: true },
       { label: event.venue.name || (event.venue.online_url ? text.online : ""), speaker: false },
     ].filter((detail) => detail.label !== "");
-    kindLabel = text.event;
     posterDates = [formatPosterDate(event.starts_at)];
   }
+  const kindLabel = featuredFromHighlight(featured) ? text.highlighted : text.next;
 
   return (
     <section className={styles.section} id="programme" aria-labelledby="featured-title">
       <div className={styles.inner}>
-        <p className={styles.sectionLabel}>{text.sectionLabel}</p>
-        {imagePath ? (
-          <div className={`${styles.poster} ${styles.posterImage}`}>
-            <img src={apiAssetUrl(imagePath)} alt="" />
-          </div>
-        ) : (
-          <div className={styles.poster} aria-hidden="true">
-            <span className={styles.posterDates}>
-              <span>{posterDates[0]}</span>
-              {posterDates.length > 1 && <span className={styles.posterDateSeparator}>-</span>}
-              {posterDates.length > 1 && <span>{posterDates[1]}</span>}
-            </span>
-            <span className={styles.posterLine} />
-            <span className={styles.posterDot} />
-          </div>
-        )}
+        <div className={styles.posterColumn}>
+          <p className={styles.typeLabel}>{kindLabel}</p>
+          {imagePath ? (
+            <div className={`${styles.poster} ${styles.posterImage}`}>
+              <img src={apiAssetUrl(imagePath)} alt="" />
+            </div>
+          ) : (
+            <div className={styles.poster} aria-hidden="true">
+              <span className={styles.posterDates}>
+                <span>{posterDates[0]}</span>
+                {posterDates.length > 1 && <span className={styles.posterDateSeparator}>-</span>}
+                {posterDates.length > 1 && <span>{posterDates[1]}</span>}
+              </span>
+              <span className={styles.posterLine} />
+              <span className={styles.posterDot} />
+            </div>
+          )}
+        </div>
         <article className={styles.content}>
-          <div className={styles.meta}><span>{kindLabel}</span><time>{date}</time></div>
+          <div className={styles.meta}><time>{date}</time></div>
           <h2 id="featured-title">{content.title}</h2>
           {description && <p className={styles.description}>{description}</p>}
           {details.length > 0 && <dl className={styles.details}>{details.map((detail) => <div key={detail.label}><dt className={detail.speaker ? styles.speaker : undefined}>{detail.label}</dt></div>)}</dl>}
