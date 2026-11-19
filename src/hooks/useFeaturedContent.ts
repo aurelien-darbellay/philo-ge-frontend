@@ -18,8 +18,8 @@ export function useFeaturedContent(): FeaturedContent | null {
       const cycle = cycleResult.status === "fulfilled" ? cycleResult.value.cycle : null;
       const event = eventResult.status === "fulfilled" ? eventResult.value.event : null;
 
-      if (cycle) setContent({ kind: "cycle", value: cycle });
-      else if (event) setContent({ kind: "event", value: event });
+      if (event) setContent({ kind: "event", value: event });
+      else if (cycle) setContent({ kind: "cycle", value: cycle });
       else setContent(null);
     });
 
