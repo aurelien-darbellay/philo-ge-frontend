@@ -4,8 +4,8 @@ export const featuredEncounterText = defineTextMap({
   fr: {
     sectionLabel: "Actualité",
     cycle: "Cycle",
-    event: "Rencontre",
-    events: "rencontres",
+    event: "Conférence",
+    events: "conférences",
     online: "En ligne",
     action: "En savoir plus",
   },
@@ -20,8 +20,8 @@ export const featuredEncounterText = defineTextMap({
   it: {
     sectionLabel: "In evidenza",
     cycle: "Ciclo",
-    event: "Incontro",
-    events: "incontri",
+    event: "Conferenza",
+    events: "conferenze",
     online: "Online",
     action: "Scopri di più",
   },
