@@ -5,6 +5,7 @@ import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
 import { featuredEncounterText } from "./FeaturedEncounter.text";
+import { CycleBadge } from "../../ui/CycleBadge/CycleBadge";
 import styles from "./FeaturedEncounter.module.css";
 
 function formatDate(value: string, locale: string, includeTime = false): string {
@@ -66,6 +67,7 @@ export function FeaturedEncounter() {
     posterDates = [formatPosterDate(event.starts_at)];
   }
   const kindLabel = featuredFromHighlight(featured) ? text.highlighted : text.next;
+  const featuredCycle = featured.kind === "event" ? featured.value.cycle : null;
 
   return (
     <section className={styles.section} id="programme" aria-labelledby="featured-title">
@@ -91,6 +93,7 @@ export function FeaturedEncounter() {
         <article className={styles.content}>
           <div className={styles.meta}><time>{date}</time></div>
           <h2 id="featured-title">{content.title}</h2>
+          {featuredCycle && <div className={styles.cyclerow}><CycleBadge cycle={featuredCycle} /></div>}
           {description && <p className={styles.description}>{description}</p>}
           {details.length > 0 && <dl className={styles.details}>{details.map((detail) => <div key={detail.label}><dt className={detail.speaker ? styles.speaker : undefined}>{detail.label}</dt></div>)}</dl>}
           <Link className={styles.action} to={detailPath}>{text.action}<span aria-hidden="true">→</span></Link>
