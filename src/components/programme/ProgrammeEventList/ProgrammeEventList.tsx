@@ -4,6 +4,7 @@ import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
 import type { PublicEvent } from "../../../types";
+import { CycleBadge } from "../../ui/CycleBadge/CycleBadge";
 import { programmeEventListText } from "./ProgrammeEventList.text";
 import styles from "./ProgrammeEventList.module.css";
 
@@ -40,7 +41,7 @@ export function ProgrammeEventList({ events }: { events: PublicEvent[] }) {
           </div>
           <div className={styles.content}>
             <div className={styles.badges}>
-              <span className={styles.badge}>{event.cycle?.title ?? text.outOfCycle}</span>
+              <CycleBadge cycle={event.cycle} />
               {event.status === "cancelled" && <span className={styles.cancelled}>{text.cancelled}</span>}
             </div>
             {speakers && <p className={styles.speakers}>{speakers}</p>}

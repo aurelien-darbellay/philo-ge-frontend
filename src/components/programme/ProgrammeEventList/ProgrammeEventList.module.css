@@ -22,7 +22,7 @@
 .artworkLight i:last-child { right: 16%; top: 16%; background: var(--color-motif-blue); }
 .content { grid-area: content; min-width: 0; }
 .badges { margin-bottom: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.badge, .cancelled { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border-solid); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
+.cancelled { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border-solid); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
 .cancelled { border-color: var(--color-danger-border); color: var(--color-danger); }
 .speakers { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); font-weight: 600; }
 .content h3 { margin: 0 0 var(--space-4); font-family: var(--font-heading); font-size: var(--font-size-xl); line-height: 1.25; overflow-wrap: anywhere; }
