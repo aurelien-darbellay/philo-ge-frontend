@@ -13,6 +13,11 @@ function eventId(value: string | undefined): number | null {
   return value && /^[1-9][0-9]*$/.test(value) ? Number(value) : null;
 }
 
+function speakerBioMeta(speaker: { role_label: string | null; affiliation: string | null }): string | null {
+  const meta = [speaker.role_label, speaker.affiliation].filter(Boolean).join(" · ");
+  return meta || null;
+}
+
 export function EventPage() {
   const text = useText(eventPageText);
   const { language } = useLanguage();
@@ -40,6 +45,7 @@ export function EventPage() {
   const participants = event.speakers
     .map((speaker) => speaker.role_label ? `${speaker.name} (${speaker.role_label})` : speaker.name)
     .join(", ");
+  const featuredSpeakers = event.speakers.filter((speaker) => speaker.biography && speaker.biography.trim());
 
   return (
     <div className={styles.page}>
@@ -57,7 +63,17 @@ export function EventPage() {
           {event.image_path ? <img className={styles.image} src={apiAssetUrl(event.image_path)} alt="" /> : <div className={styles.artwork} aria-hidden="true"><span /><span /><span /></div>}
         </section>
         <section className={styles.body}>
-          <article className={styles.description}><MarkdownContent value={event.description ?? ""} /></article>
+          <article className={styles.description}>
+            <MarkdownContent value={event.description ?? ""} />
+            {featuredSpeakers.map((speaker) => (
+              <div className={styles.speakerBio} key={speaker.id}>
+                <p className={styles.speakerBioHeading}>
+                  <strong>{speaker.name}</strong>{speakerBioMeta(speaker) ? ` (${speakerBioMeta(speaker)})` : null}
+                </p>
+                <MarkdownContent value={speaker.biography ?? ""} />
+              </div>
+            ))}
+          </article>
           <aside className={styles.practical}>
             <dl>
               <div><dt>{text.date}</dt><dd><time dateTime={event.starts_at}>{formattedDate}</time></dd></div>

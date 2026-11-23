@@ -21,6 +21,9 @@
 .practical dt { margin-bottom: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-xs); text-transform: uppercase; }
 .practical dd { margin: 0; line-height: 1.5; }
 .practical a { color: inherit; overflow-wrap: anywhere; }
+.speakerBio { margin-top: var(--space-12); font-size: var(--font-size-lg); line-height: 1.7; }
+.speakerBioHeading { margin: 0 0 var(--space-2); }
+.speakerBioHeading strong { font-weight: 700; }
 .state { min-height: 100vh; display: grid; align-content: center; gap: var(--space-5); }
 .state h1 { font-family: var(--font-heading); font-size: var(--font-size-section); }
 .state p { color: var(--color-text-muted); }
