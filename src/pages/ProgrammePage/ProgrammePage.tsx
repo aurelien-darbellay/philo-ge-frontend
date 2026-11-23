@@ -35,7 +35,10 @@ export function ProgrammePage() {
     <PublicHeader />
     <main className={styles.main}>
       <div className={styles.heading}>
-        <h1 className={styles.pageTitle}>{text.title}</h1>
+        <div className={styles.headingText}>
+          <h1 className={styles.pageTitle}>{text.title}</h1>
+          <p className={styles.introduction}>{text.introduction}</p>
+        </div>
         <label className={styles.search}>
           <span>{text.searchLabel}</span>
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.searchPlaceholder} />
