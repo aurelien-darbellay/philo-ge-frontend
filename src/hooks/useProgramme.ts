@@ -33,7 +33,10 @@ export function useProgramme(): ProgrammeState {
     let active = true;
     const now = new Date();
     const today = localDateValue(now);
-    const from = localDateValue(shiftLocalYears(now, -2));
+    // The programme lists only current and future events: the backend keeps an
+    // event as long as its last date is not before the requested start, so
+    // today's conference stays visible while it is still running.
+    const from = today;
     const to = localDateValue(shiftLocalYears(now, 5));
 
     void Promise.all([api.cycles(from, to), api.events(from, to)])
@@ -41,7 +44,9 @@ export function useProgramme(): ProgrammeState {
         if (active) {
           setState({
             cycles: [...cycleResponse.cycles].sort((left, right) => (left.starts_on ?? left.ends_on ?? "").localeCompare(right.starts_on ?? right.ends_on ?? "")),
-            events: [...eventResponse.events].sort((left, right) => left.starts_at.localeCompare(right.starts_at)),
+            events: [...eventResponse.events]
+              .filter((event) => (event.ends_at ?? event.starts_at).slice(0, 10) >= today)
+              .sort((left, right) => left.starts_at.localeCompare(right.starts_at)),
             today,
             loading: false,
             failed: false,
