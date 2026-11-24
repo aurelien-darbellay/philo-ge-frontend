@@ -23,7 +23,7 @@ function EventRow({ event }: { event: PublicEvent }) {
   const venue = [event.venue.name, event.venue.address].filter(Boolean).join(" · ") || (event.venue.online_url ? text.online : "");
 
   return <article className={styles.row}>
-    <div className={styles.dateBlock}><span className={styles.kind}>{text.event}</span><time className={styles.date} dateTime={event.starts_at}>{date}</time><span className={styles.time}>{time}</span></div>
+    <div className={styles.dateBlock}><time className={styles.date} dateTime={event.starts_at}>{date}</time><span className={styles.time}>{time}</span></div>
     <div className={styles.content}>
       {event.speakers.length > 0 && <p className={styles.speakers}>{event.speakers.map((speaker) => speaker.name).join(", ")}</p>}
       <h2 className={styles.title}><Link to={`/evenements/${event.id}`}>{event.title}</Link></h2>
@@ -40,7 +40,7 @@ function CycleRow({ cycle }: { cycle: PublicCycle }) {
   const text = useText(archiveResultListText);
 
   return <article className={styles.row}>
-    <div className={styles.dateBlock}><span className={styles.kind}>{text.cycle}</span><span className={styles.date}>{cycleYears(cycle)}</span></div>
+    <div className={styles.dateBlock}><span className={styles.date}>{cycleYears(cycle)}</span></div>
     <div className={styles.content}>
       <h2 className={styles.title}><Link to={`/cycles/${cycle.id}`}>{cycle.title}</Link></h2>
       {cycle.description && <p className={styles.description}>{cycle.description}</p>}
