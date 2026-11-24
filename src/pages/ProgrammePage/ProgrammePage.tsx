@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
-import { CycleCarousel } from "../../components/programme/CycleCarousel/CycleCarousel";
-import { MobileCycleDialog } from "../../components/programme/MobileCycleDialog/MobileCycleDialog";
+import { Link } from "react-router-dom";
+import {
+  CurrentCycle,
+  selectCurrentCycle,
+  type CurrentCycleKind,
+} from "../../components/programme/CurrentCycle/CurrentCycle";
+import { currentCycleText } from "../../components/programme/CurrentCycle/CurrentCycle.text";
 import { ProgrammeEventList } from "../../components/programme/ProgrammeEventList/ProgrammeEventList";
 import { PublicHeader } from "../../components/public/PublicHeader/PublicHeader";
 import { useProgramme } from "../../hooks/useProgramme";
@@ -9,20 +14,17 @@ import { normalizeSearchValue } from "../../utils/normalizeSearchValue";
 import { programmePageText } from "./ProgrammePage.text";
 import styles from "./ProgrammePage.module.css";
 
+const kindLabelKeys = { current: "currentCycle", upcoming: "upcomingCycle", past: "pastCycle" } as const;
+
 export function ProgrammePage() {
   const text = useText(programmePageText);
+  const cycleText = useText(currentCycleText);
   const { cycles, events, today, loading, failed } = useProgramme();
   const [query, setQuery] = useState("");
 
+  const selected = useMemo(() => selectCurrentCycle(cycles, today), [cycles, today]);
+
   const normalizedQuery = normalizeSearchValue(query.trim());
-  const displayedCycles = useMemo(() => cycles
-    .filter((cycle) => (cycle.starts_on !== null || cycle.ends_on !== null) && (!cycle.ends_on || cycle.ends_on >= today))
-    .sort((left, right) => {
-      const leftCurrent = (!left.starts_on || left.starts_on <= today) && (!left.ends_on || left.ends_on >= today);
-      const rightCurrent = (!right.starts_on || right.starts_on <= today) && (!right.ends_on || right.ends_on >= today);
-      if (leftCurrent !== rightCurrent) return leftCurrent ? -1 : 1;
-      return (left.starts_on ?? left.ends_on ?? "").localeCompare(right.starts_on ?? right.ends_on ?? "");
-    }), [cycles, today]);
   const filteredEvents = useMemo(() => events.filter((event) => {
     if (normalizedQuery.length === 0) return true;
     return [event.title, ...event.speakers.map((speaker) => speaker.name), event.venue.name, event.venue.address, event.cycle?.title]
@@ -48,8 +50,11 @@ export function ProgrammePage() {
       {failed && <div className={styles.state}><h2>{text.errorTitle}</h2><p>{text.errorBody}</p></div>}
       {!loading && !failed && !hasProgramme && <p className={styles.state}>{text.empty}</p>}
       {!loading && !failed && hasProgramme && <div className={styles.programmeGrid}>
-        <div className={styles.cycleColumn}><CycleCarousel cycles={displayedCycles} today={today} /></div>
-        <div className={styles.mobileCycles}><MobileCycleDialog cycles={displayedCycles} today={today} /></div>
+        <div className={styles.cycleColumn}><CurrentCycle selected={selected} /></div>
+        <div className={styles.mobileCycles}>{selected && <Link
+          className={styles.mobileLink}
+          to={`/cycles/${selected.cycle.id}`}
+        >{cycleText[kindLabelKeys[selected.kind]]}: {selected.cycle.title}</Link>}</div>
         <div className={styles.eventsColumn}><ProgrammeEventList events={filteredEvents} /></div>
       </div>}
     </main>

@@ -12,6 +12,8 @@
 .cycleColumn { min-width: 0; grid-column: 2; grid-row: 1; }
 .eventsColumn { min-width: 0; grid-column: 1; grid-row: 1; }
 .mobileCycles { display: none; }
+.mobileLink { width: fit-content; margin-top: var(--space-2); margin-left: auto; padding: var(--space-3) var(--space-4); display: block; border: 1px solid var(--color-ink); background: var(--color-background); color: var(--color-ink); font-size: var(--font-size-xs); font-weight: 600; letter-spacing: var(--letter-spacing-label); text-transform: uppercase; text-decoration: none; }
+.mobileLink:focus-visible { outline: 1px solid var(--color-primary); outline-offset: 2px; }
 .state { padding-block: var(--space-12); border-top: 1px solid var(--color-border); color: var(--color-text-muted); }
 .state h2 { margin-bottom: var(--space-4); color: var(--color-ink); font-family: var(--font-heading); font-size: var(--font-size-xl); }
 @media (min-width: 60.0625rem) { .cycleColumn { padding-inline: var(--space-6); background: var(--color-surface-muted); } }
