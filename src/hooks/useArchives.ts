@@ -1,52 +1,54 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
-import type { ArchiveResult, ArchiveSearchQuery } from "../types";
+import type { PublicCycle, PublicEvent } from "../types";
 
 type ArchivesState = {
-  results: ArchiveResult[];
-  range: { from: string; to: string } | null;
-  total: number;
-  limit: number;
-  page: number;
-  pages: number;
+  cycles: PublicCycle[];
+  events: PublicEvent[];
   loading: boolean;
   failed: boolean;
 };
 
-const emptyState = (): ArchivesState => ({ results: [], range: null, total: 0, limit: 30, page: 1, pages: 1, loading: true, failed: false });
+function localDateValue(date: Date): string {
+  const year = String(date.getFullYear()).padStart(4, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-export function useArchives(query: ArchiveSearchQuery): ArchivesState {
-  const [state, setState] = useState<ArchivesState>(emptyState);
+export function useArchives(): ArchivesState {
+  const [state, setState] = useState<ArchivesState>({ cycles: [], events: [], loading: true, failed: false });
 
   useEffect(() => {
     let active = true;
+    const today = localDateValue(new Date());
 
-    if (query.from && query.to && query.from > query.to) {
-      setState({ ...emptyState(), loading: false });
-      return () => { active = false; };
-    }
-
-    setState((current) => ({ ...current, loading: true, failed: false }));
-    void api.archives(query)
-      .then((response) => {
-        if (!active) return;
-        setState({
-          results: response.results,
-          range: response.range,
-          total: response.pagination.total,
-          limit: response.pagination.limit,
-          page: response.pagination.page,
-          pages: response.pagination.pages,
-          loading: false,
-          failed: false,
-        });
+    // The archive database is small, so both range endpoints are fetched once
+    // over the full history and everything else (view switching, search) is
+    // resolved client-side. Events that are still running today belong to the
+    // Programme, so only events that have already ended are archived.
+    void Promise.all([api.cycles("1970-01-01", today), api.events("1970-01-01", today)])
+      .then(([cycleResponse, eventResponse]) => {
+        if (active) {
+          setState({
+            cycles: [...cycleResponse.cycles]
+              .sort((left, right) => (right.starts_on ?? right.ends_on ?? "").localeCompare(left.starts_on ?? left.ends_on ?? "") || right.id - left.id),
+            events: eventResponse.events
+              .filter((event) => (event.ends_at ?? event.starts_at).slice(0, 10) < today)
+              .sort((left, right) => right.starts_at.localeCompare(left.starts_at) || right.id - left.id),
+            loading: false,
+            failed: false,
+          });
+        }
       })
       .catch(() => {
-        if (active) setState({ ...emptyState(), loading: false, failed: true });
+        if (active) setState({ cycles: [], events: [], loading: false, failed: true });
       });
 
-    return () => { active = false; };
-  }, [query.from, query.page, query.speaker, query.title, query.to]);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return state;
 }
