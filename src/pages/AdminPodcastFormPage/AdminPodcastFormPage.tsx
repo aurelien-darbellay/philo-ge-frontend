@@ -39,6 +39,7 @@ export function AdminPodcastFormPage() {
   const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePath, setImagePath] = useState<string | null>(null);
+  const [imageInputKey, setImageInputKey] = useState(0);
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [podcasters, setPodcasters] = useState<PodcastPodcasterInput[]>([]);
   const [loading, setLoading] = useState(editing);
@@ -69,6 +70,13 @@ export function AdminPodcastFormPage() {
     if (file && !validImage(file)) { setImageFile(null); setError(text.imageError); return; }
     setImageFile(file);
     setError("");
+  };
+
+  const removeImage = () => {
+    setImageFile(null);
+    setImagePath(null);
+    setError("");
+    setImageInputKey((key) => key + 1);
   };
 
   const selectAudio = (file: File | null) => {
@@ -110,7 +118,7 @@ export function AdminPodcastFormPage() {
     <Card className={styles.card}><form className={styles.form} onSubmit={submit}>
       <section className={styles.section}><h2>{text.content}</h2><TextField label={text.titleLabel} value={title} onChange={(event) => setTitle(event.target.value)} maxLength={255} required /><MarkdownEditor label={text.description} value={description} onChange={setDescription} /></section>
       <section className={styles.section}><div className={styles.sectionHeading}><h2>{modeText.podcasters}</h2><Button type="button" variant="secondary" onClick={() => setPodcasters((current) => [...current, { name: "", role: "speaker" }])}>{modeText.addPodcaster}</Button></div>{podcasters.length === 0 && <p className={styles.hint}>{modeText.noPodcasters}</p>}<div className={styles.podcasters}>{podcasters.map((podcaster, index) => <div className={styles.podcaster} key={index}><TextField label={modeText.podcasterName} value={podcaster.name} onChange={(event) => setPodcaster(index, "name", event.target.value)} maxLength={255} required /><SelectField label={modeText.podcasterRole} value={podcaster.role} onChange={(event) => setPodcaster(index, "role", event.target.value as PodcastPodcasterRole)}><option value="facilitator">{modeText.facilitator}</option><option value="speaker">{modeText.speaker}</option></SelectField><Button type="button" variant="ghost" onClick={() => setPodcasters((current) => current.filter((_, podcasterIndex) => podcasterIndex !== index))}>{modeText.removePodcaster}</Button></div>)}</div></section>
-      <section className={styles.section}><h2>{text.cover}</h2><p className={styles.hint}>{text.coverHint}</p><TextField label={text.coverFile} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectImage(event.target.files?.[0] ?? null)} />{(preview || imagePath) && <img className={styles.preview} src={preview ?? apiAssetUrl(imagePath!)} alt="" />}</section>
+      <section className={styles.section}><h2>{text.cover}</h2><p className={styles.hint}>{text.coverHint}</p><TextField key={imageInputKey} label={text.coverFile} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => selectImage(event.target.files?.[0] ?? null)} />{(preview || imagePath) && <div className={styles.previewRow}><img className={styles.preview} src={preview ?? apiAssetUrl(imagePath!)} alt="" /><button type="button" className={styles.removeCover} onClick={removeImage} aria-label={text.removeImage}>×</button></div>}</section>
       {!editing && <section className={styles.section}><h2>{text.audio}</h2><p className={styles.hint}>{text.audioHint}</p><TextField label={text.audioFile} type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" onChange={(event) => selectAudio(event.target.files?.[0] ?? null)} required />{audioFile && <p className={styles.filename}>{audioFile.name}</p>}</section>}
       <div className={styles.actions}><Button disabled={submitting}>{submitting ? (editing ? modeText.savingChanges : text.saving) : (editing ? modeText.saveChanges : text.save)}</Button><ButtonLink to="/admin/podcasts" variant="secondary">{text.cancel}</ButtonLink></div>
     </form></Card>

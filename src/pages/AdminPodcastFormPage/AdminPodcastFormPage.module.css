@@ -11,6 +11,11 @@
 .hint { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); line-height: 1.5; }
 .preview { display: block; width: min(100%, 24rem); max-height: 18rem; object-fit: contain; background: var(--color-surface-muted); }
 .filename { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); overflow-wrap: anywhere; }
+.previewRow { position: relative; width: min(100%, 24rem); }
+.previewRow .preview { width: 100%; }
+.removeCover { position: absolute; top: 0; right: 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-ink); width: 2rem; height: 2rem; font-size: var(--font-size-md); line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.removeCover:hover { background: var(--color-surface-muted); }
+.removeCover:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
 
 @media (max-width: 47.5rem) {
