@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   CurrentCycle,
@@ -10,7 +10,6 @@ import { ProgrammeEventList } from "../../components/programme/ProgrammeEventLis
 import { PublicHeader } from "../../components/public/PublicHeader/PublicHeader";
 import { useProgramme } from "../../hooks/useProgramme";
 import { useText } from "../../i18n/useText";
-import { normalizeSearchValue } from "../../utils/normalizeSearchValue";
 import { programmePageText } from "./ProgrammePage.text";
 import styles from "./ProgrammePage.module.css";
 
@@ -20,31 +19,15 @@ export function ProgrammePage() {
   const text = useText(programmePageText);
   const cycleText = useText(currentCycleText);
   const { cycles, events, today, loading, failed } = useProgramme();
-  const [query, setQuery] = useState("");
-
   const selected = useMemo(() => selectCurrentCycle(cycles, today), [cycles, today]);
-
-  const normalizedQuery = normalizeSearchValue(query.trim());
-  const filteredEvents = useMemo(() => events.filter((event) => {
-    if (normalizedQuery.length === 0) return true;
-    return [event.title, ...event.speakers.map((speaker) => speaker.name), event.venue.name, event.venue.address, event.cycle?.title]
-      .filter((value): value is string => value !== null && value !== undefined)
-      .some((value) => normalizeSearchValue(value).includes(normalizedQuery));
-  }), [events, normalizedQuery]);
   const hasProgramme = cycles.length > 0 || events.length > 0;
 
   return <div className={styles.page}>
     <PublicHeader />
     <main className={styles.main}>
-      <div className={styles.heading}>
-        <div className={styles.headingText}>
-          <h1 className={styles.pageTitle}>{text.title}</h1>
-          <p className={styles.introduction}>{text.introduction}</p>
-        </div>
-        <label className={styles.search}>
-          <span>{text.searchLabel}</span>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.searchPlaceholder} />
-        </label>
+      <div className={styles.headingText}>
+        <h1 className={styles.pageTitle}>{text.title}</h1>
+        <p className={styles.introduction}>{text.introduction}</p>
       </div>
       {loading && <p className={styles.state} aria-live="polite">{text.loading}</p>}
       {failed && <div className={styles.state}><h2>{text.errorTitle}</h2><p>{text.errorBody}</p></div>}
@@ -55,7 +38,7 @@ export function ProgrammePage() {
           className={styles.mobileLink}
           to={`/cycles/${selected.cycle.id}`}
         >{cycleText[kindLabelKeys[selected.kind]]}: {selected.cycle.title}</Link>}</div>
-        <div className={styles.eventsColumn}><ProgrammeEventList events={filteredEvents} /></div>
+        <div className={styles.eventsColumn}><ProgrammeEventList events={events} /></div>
       </div>}
     </main>
   </div>;
