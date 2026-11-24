@@ -30,4 +30,7 @@
 .content h3 a:hover { text-decoration-color: currentColor; }
 .content h3 a:focus-visible { outline: 1px solid var(--color-primary); outline-offset: var(--space-2); }
 .venue, .empty { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
+.cycleLink { margin-top: var(--space-2); display: inline-block; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border-solid); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; text-decoration: none; }
+.cycleLink:hover { text-decoration: underline; text-underline-offset: var(--space-2); }
+.cycleLink:focus-visible { outline: 1px solid var(--color-primary); outline-offset: var(--space-2); }
 @media (max-width: 47.5rem) { .event { grid-template-columns: 4.5rem minmax(0, 1fr); grid-template-areas: "date image" "date content"; gap: var(--space-4); }.date strong { font-size: var(--font-size-xl); }.content h3 { font-size: var(--font-size-lg); } }
