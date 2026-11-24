@@ -9,6 +9,8 @@
 .sectionHeading p { margin-bottom: 0; color: var(--color-text-muted); }
 .members { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); align-content: start; }
 .members li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); font-size: var(--font-size-lg); }
+.contact { grid-column: 2; margin: var(--space-6) 0 0; color: var(--color-text-muted); }
+.contact a { color: var(--color-ink); text-underline-offset: var(--space-1); }
 .role { color: var(--color-text-muted); font-size: var(--font-size-sm); }
 .membership { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
 .payment h3 { margin: var(--space-8) 0 var(--space-4); font-size: var(--font-size-md); font-weight: 600; }
@@ -33,5 +35,5 @@
 .sponsors img { display: block; width: min(100%, var(--support-logo-width)); max-height: 9rem; object-fit: contain; object-position: left center; }
 .skipLink { position: fixed; top: var(--space-3); left: var(--page-gutter); z-index: 20; padding: var(--space-3); background: var(--color-background); color: var(--color-ink); transform: translateY(-200%); }
 .skipLink:focus { transform: translateY(0); }
-@media (max-width: 60rem) { .section { grid-template-columns: 1fr; gap: var(--space-8); }.sectionHeading { max-width: var(--page-width-narrow); }.qr { justify-self: center; } }
+@media (max-width: 60rem) { .section { grid-template-columns: 1fr; gap: var(--space-8); }.sectionHeading { max-width: var(--page-width-narrow); }.qr { justify-self: center; }.contact { grid-column: auto; } }
 @media (max-width: 47.5rem) { .introduction, .section { padding-block: var(--space-8); }.members, .membership, .signup { grid-template-columns: 1fr; }.qr { justify-self: start; }.signup button { justify-self: start; } }

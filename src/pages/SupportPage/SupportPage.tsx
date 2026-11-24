@@ -18,6 +18,7 @@ export function SupportPage() {
   const [committeeFailed, setCommitteeFailed] = useState(false);
   const [becomeMemberContent, setBecomeMemberContent] = useState<BecomeMemberContent | null>(null);
   const [regularSponsors, setRegularSponsors] = useState<RegularSponsor[]>([]);
+  const [contactEmail, setContactEmail] = useState("");
   const [email, setEmail] = useState("");
   const [subscriptionState, setSubscriptionState] = useState<"idle" | "submitting" | "success" | "error" | "invalid">("idle");
 
@@ -48,6 +49,14 @@ export function SupportPage() {
     void api.regularSponsors()
       .then(({ sponsors }) => { if (active) setRegularSponsors(sponsors); })
       .catch(() => { if (active) setRegularSponsors([]); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void api.organizationProfile()
+      .then(({ profile }) => { if (active) setContactEmail(profile.email.trim()); })
+      .catch(() => { if (active) setContactEmail(""); });
     return () => { active = false; };
   }, []);
 
@@ -164,9 +173,10 @@ export function SupportPage() {
           : committeeFailed
             ? <p>{text.committeeError}</p>
             : <ul className={styles.members}>{committeeMembers.map(member => <li key={member.id}><span>{member.full_name}</span>{shouldShowRole(member.role) && <>, <span className={styles.role}>{roleLabel(member.role)}</span></>}</li>)}</ul>}
+        {contactEmail && <p className={styles.contact}>{text.contact} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>}
       </section>
-      <section className={styles.section} aria-labelledby="support-institution">
-        <div className={styles.sectionHeading}><h2 id="support-institution">{text.institution}</h2></div>
+      <section className={styles.section} aria-labelledby="support-partners">
+        <div className={styles.sectionHeading}><h2 id="support-partners">{text.partners}</h2></div>
         <ul className={styles.sponsors}>{regularSponsors.map((sponsor) => <li key={sponsor.id}>
           {sponsor.url
             ? <a href={sponsor.url} target="_blank" rel="noreferrer"><img src={apiAssetUrl(sponsor.logo_path)} alt={sponsor.name} /></a>
