@@ -1,0 +1,10 @@
+import { defineTextMap, defaultText } from "../../i18n/textMap";
+
+export const resetPasswordPageText = defineTextMap({
+  fr: { eyebrow: "RÉCUPÉRATION D'ACCÈS", title: "Lien de réinitialisation.", resetFor: "Ce lien vous ouvre un accès unique au compte", resetSeparator: ". ", nextStep: "Une fois connecté, définissez votre nouveau mot de passe depuis votre espace membre.", remember: "Se souvenir de moi pendant 30 jours", submit: "Ouvrir l'accès", submitting: "Ouverture de l'accès…", invalidReset: "Ce lien de réinitialisation est invalide ou a expiré.", genericError: "Une erreur est survenue. Veuillez réessayer." },
+  de: { eyebrow: "ZUGANG WIEDERHERSTELLEN", title: "Reset-Link.", resetFor: "Dieser Link eröffnet Ihnen einmaligen Zugang zum Konto", resetSeparator: ". ", nextStep: "Legen Sie nach der Anmeldung Ihr neues Passwort in Ihrem Mitgliederbereich fest.", remember: "30 Tage angemeldet bleiben", submit: "Zugang öffnen", submitting: "Zugang wird geöffnet…", invalidReset: "Dieser Reset-Link ist ungültig oder abgelaufen.", genericError: "Ein Fehler ist aufgetreten. Bitte erneut versuchen." },
+  it: { eyebrow: "RECUPERO DELL'ACCESSO", title: "Link di ripristino.", resetFor: "Questo link ti apre un accesso unico all'account", resetSeparator: ". ", nextStep: "Una volta effettuato l'accesso, imposta la nuova password dalla tua area membri.", remember: "Ricordami per 30 giorni", submit: "Apri l'accesso", submitting: "Apertura dell'accesso…", invalidReset: "Questo link di ripristino non è valido o è scaduto.", genericError: "Si è verificato un errore. Riprova." },
+  en: { eyebrow: "ACCESS RECOVERY", title: "Reset link.", resetFor: "This link grants one-time access to the account", resetSeparator: ". ", nextStep: "Once signed in, set your new password from your member space.", remember: "Remember me for 30 days", submit: "Open access", submitting: "Opening access…", invalidReset: "This reset link is invalid or has expired.", genericError: "Something went wrong. Please try again." },
+});
+
+export const resetPasswordPageDefaultText = defaultText(resetPasswordPageText);

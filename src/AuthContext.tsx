@@ -14,6 +14,7 @@ type AuthContextValue = {
     confirmation: string,
     rememberMe: boolean,
   ) => Promise<void>;
+  acceptPasswordReset: (token: string, rememberMe: boolean) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -49,6 +50,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login: async (email, password, rememberMe) => applyAuth(await api.login(email, password, rememberMe)),
       acceptInvitation: async (token, username, password, confirmation, rememberMe) =>
         applyAuth(await api.acceptInvitation(token, username, password, confirmation, rememberMe)),
+      acceptPasswordReset: async (token, rememberMe) =>
+        applyAuth(await api.acceptPasswordReset(token, rememberMe)),
       logout: async () => {
         if (csrfToken) await api.logout(csrfToken);
         setUser(null);

@@ -1,4 +1,4 @@
-import type { AboutContent, AdminCycle, AdminCycleSummary, AdminUser, AuthPayload, BecomeMemberContent, CommitteeMember, CommitteeRole, CycleInput, CyclePartner, CyclePartnerInput, EventInput, Invitation, MediaImage, OrganizationProfile, Podcast, PodcastMetadataInput, PodcastPagination, PodcastPodcasterInput, PublicCycle, PublicEvent, RegularSponsor, RegularSponsorInput } from "./types";
+import type { AboutContent, AdminCycle, AdminCycleSummary, AdminUser, AuthPayload, BecomeMemberContent, CommitteeMember, CommitteeRole, CycleInput, CyclePartner, CyclePartnerInput, EventInput, Invitation, MediaImage, OrganizationProfile, PasswordReset, Podcast, PodcastMetadataInput, PodcastPagination, PodcastPodcasterInput, PublicCycle, PublicEvent, RegularSponsor, RegularSponsorInput } from "./types";
 
 const DEFAULT_API_URL = import.meta.env.DEV ? "/api" : "https://api.philo-ge.ch";
 const API_URL = (import.meta.env.VITE_API_URL ?? DEFAULT_API_URL).replace(/\/$/, "");
@@ -203,6 +203,28 @@ export const api = {
       method: "POST",
       headers: { "X-CSRF-Token": csrfToken },
       body: JSON.stringify({ email }),
+    }),
+
+  inspectPasswordReset: (token: string) =>
+    request<{ reset: PasswordReset }>(`/auth/password-reset.php?token=${encodeURIComponent(token)}`),
+
+  acceptPasswordReset: (token: string, rememberMe: boolean) =>
+    request<AuthPayload>("/auth/accept-password-reset.php", {
+      method: "POST",
+      body: JSON.stringify({ token, remember_me: rememberMe }),
+    }),
+
+  createPasswordReset: (id: number, csrfToken: string) =>
+    request<{ reset: PasswordReset }>(`/admin/users/password-reset.php?id=${id}`, {
+      method: "POST",
+      headers: { "X-CSRF-Token": csrfToken },
+    }),
+
+  changePassword: (password: string, passwordConfirmation: string, csrfToken: string) =>
+    request<{ status: "ok" }>("/auth/password.php", {
+      method: "PUT",
+      headers: { "X-CSRF-Token": csrfToken },
+      body: JSON.stringify({ password, password_confirmation: passwordConfirmation }),
     }),
 
   users: () => request<{ users: AdminUser[] }>("/admin/users.php"),

@@ -23,6 +23,12 @@ export type Invitation = {
   url?: string;
 };
 
+export type PasswordReset = {
+  email: string;
+  expires_at: string;
+  url?: string;
+};
+
 export type MediaImage = {
   filename: string;
   path: string;

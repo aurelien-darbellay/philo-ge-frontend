@@ -11,5 +11,9 @@
 .roleSelect:disabled { opacity: .65; }
 .toggle { white-space: nowrap; padding: var(--space-3) var(--space-4); }
 .empty { padding: var(--space-12); text-align: center; color: var(--color-text-subtle); }
+.resetCard { margin-top: var(--space-6); display: grid; gap: var(--space-4); }
+.resetEyebrow { letter-spacing: .19em; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-accent); }
+.resetLead { color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+.resetUrl { display: block; padding: var(--space-4); background: var(--color-surface-muted); white-space: nowrap; overflow: auto; }
 
 @media (max-width: 47.5rem) { .headerRow { align-items: start; flex-direction: column; }.tableCard { overflow-x: auto; }.table { min-width: var(--page-width-narrow); } }
