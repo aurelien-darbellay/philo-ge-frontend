@@ -31,5 +31,5 @@ export function CycleRow({ cycle, showTitle = true, notice }: { cycle: PublicCyc
     </div>}
   </article></Link>;
 
-  return <EventShelf title={cycle.title} titleTo={`/cycles/${cycle.id}`} dates={dates} events={cycle.events} lead={lead} pageSize={4} showTitle={showTitle} notice={notice} />;
+  return <EventShelf title={cycle.title} titleTo={`/cycles/${cycle.id}`} dates={dates} events={cycle.events} lead={lead} showTitle={showTitle} notice={notice} />;
 }

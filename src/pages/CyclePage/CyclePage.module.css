@@ -2,13 +2,12 @@
 .back { margin-bottom: var(--space-6); padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: var(--font-size-sm); }
 .main, .state { width: min(100%, calc(var(--page-width) + var(--page-gutter) + var(--page-gutter))); margin-inline: auto; padding-inline: var(--page-gutter); }
 .main { padding-top: var(--space-8); padding-bottom: var(--space-12); }
-.introduction { padding-bottom: var(--space-8); display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr); gap: var(--space-12); align-items: end; }
+.introduction { padding-bottom: var(--space-8); display: grid; gap: var(--space-6); }
 .eyebrow { margin-bottom: var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
-.introduction h1 { max-width: 15ch; margin: 0; font-family: var(--font-heading); font-size: var(--font-size-section); line-height: 1; letter-spacing: -0.04em; }
-.description { color: var(--color-text-muted); font-size: var(--font-size-lg); line-height: 1.65; white-space: pre-line; }
+.introduction h1 { max-width: calc((var(--page-width) * 2) / 3); margin: 0; font-family: var(--font-heading); font-size: var(--font-size-section); line-height: 1; letter-spacing: -0.04em; }
+.description { max-width: calc((var(--page-width) * 2) / 3); color: var(--color-text-muted); font-size: var(--font-size-lg); line-height: 1.65; white-space: pre-line; }
 .cancelled { width: fit-content; margin-top: var(--space-5); padding-bottom: var(--space-1); border-bottom: 1px solid currentColor; font-size: var(--font-size-sm); text-transform: uppercase; }
 .state { min-height: 100vh; display: grid; align-content: center; gap: var(--space-5); }
 .state h1 { font-family: var(--font-heading); font-size: var(--font-size-section); }
 .state p { color: var(--color-text-muted); }
 .state a { width: fit-content; color: inherit; }
-@media (max-width: 47.5rem) { .introduction { grid-template-columns: 1fr; gap: var(--space-6); } }

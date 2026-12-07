@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { type ReactNode } from "react";
 import { apiAssetUrl } from "../../../api";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
@@ -21,14 +21,9 @@ function titleSizeClass(title: string): string {
   return "";
 }
 
-export function EventShelf({ title, titleTo, dates, events, lead, pageSize = 5, showTitle = true, notice }: { title: string; titleTo?: string; dates?: string; events: PublicEvent[]; lead?: ReactNode; pageSize?: number; showTitle?: boolean; notice?: string }) {
+export function EventShelf({ title, titleTo, dates, events, lead, showTitle = true, notice }: { title: string; titleTo?: string; dates?: string; events: PublicEvent[]; lead?: ReactNode; showTitle?: boolean; notice?: string }) {
   const text = useText(eventShelfText);
   const { language } = useLanguage();
-  const [page, setPage] = useState(0);
-  const pageCount = Math.ceil(events.length / pageSize);
-  const visibleEvents = events.slice(page * pageSize, (page + 1) * pageSize);
-
-  useEffect(() => setPage(0), [events]);
 
   const dateFormatter = new Intl.DateTimeFormat(languageLocales[language], { day: "numeric", month: "long", year: "numeric" });
 
@@ -36,15 +31,11 @@ export function EventShelf({ title, titleTo, dates, events, lead, pageSize = 5, 
     <section className={styles.shelf}>
       <header className={styles.heading}>
         <div>{showTitle && <h2>{titleTo ? <Link to={titleTo}>{title}</Link> : title}</h2>}{notice && <p className={styles.notice}>{notice}</p>}{dates && <p className={!showTitle ? styles.datesOnly : undefined}>{dates}</p>}</div>
-        {pageCount > 1 && <nav className={styles.controls} aria-label={title}>
-          <button type="button" aria-label={text.previous} disabled={page === 0} onClick={() => setPage((value) => value - 1)}>&lt;</button>
-          <button type="button" aria-label={text.next} disabled={page >= pageCount - 1} onClick={() => setPage((value) => value + 1)}>&gt;</button>
-        </nav>}
       </header>
       <div className={`${styles.shelfContent} ${lead ? styles.shelfContentWithLead : ""}`}>
         {lead}
-        {visibleEvents.length === 0 ? <p className={styles.empty}>{text.empty}</p> : <div className={`${styles.events} ${lead ? styles.cycleEvents : ""}`}>
-        {visibleEvents.map((event) => {
+        {events.length === 0 ? <p className={styles.empty}>{text.empty}</p> : <div className={`${styles.events} ${lead ? styles.cycleEvents : ""}`}>
+        {events.map((event) => {
           const speakerNames = event.speakers.map((speaker) => speaker.name);
           return <Link className={styles.event} to={`/evenements/${event.id}`} key={event.id}>
           {event.image_path ? <div className={styles.image}><img src={apiAssetUrl(event.image_path)} alt="" /></div> : <div className={styles.artwork}>
