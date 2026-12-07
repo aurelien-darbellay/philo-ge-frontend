@@ -8,11 +8,7 @@
 .heroParticipants { margin-top: var(--space-5); font-size: var(--font-size-sm); line-height: 1.5; }
 .heroParticipants span { color: var(--color-text-muted); font-size: var(--font-size-xs); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
 .cancelled { width: fit-content; margin-top: var(--space-5); padding-bottom: var(--space-1); border-bottom: 1px solid currentColor; font-size: var(--font-size-sm); text-transform: uppercase; }
-.image { width: 100%; max-height: 32rem; object-fit: contain; object-position: top; }
-.artwork { aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--color-motif-red); }
-.artwork span:first-child { width: 70%; height: var(--space-3); position: absolute; left: 0; bottom: 24%; background: var(--color-motif-blue); }
-.artwork span:nth-child(2) { width: var(--space-4); aspect-ratio: 1; position: absolute; right: 15%; top: 20%; border-radius: 50%; background: var(--color-ink); }
-.artwork span:last-child { width: var(--space-2); height: 32%; position: absolute; right: 22%; bottom: 8%; background: var(--color-motif-grey); }
+.heroArt { width: 100%; max-width: 22rem; }
 .body { padding-top: var(--space-8); padding-bottom: var(--space-8); display: grid; grid-template-columns: 1.4fr 0.6fr; column-gap: var(--space-20); border-top: 1px solid var(--color-border); }
 .description { font-size: var(--font-size-lg); line-height: 1.7; }
 .practical dl { margin: 0; display: grid; gap: var(--space-4); }
@@ -28,4 +24,4 @@
 .state h1 { font-family: var(--font-heading); font-size: var(--font-size-section); }
 .state p { color: var(--color-text-muted); }
 .state a { width: fit-content; color: inherit; }
-@media (max-width: 47.5rem) { .hero, .body { grid-template-columns: 1fr; }.image, .artwork { width: min(78%, 20rem); }.body { row-gap: var(--space-10); } }
+@media (max-width: 47.5rem) { .hero, .body { grid-template-columns: 1fr; }.heroArt { width: min(78%, 20rem); }.body { row-gap: var(--space-10); } }

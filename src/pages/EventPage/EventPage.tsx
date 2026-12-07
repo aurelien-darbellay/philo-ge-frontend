@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { apiAssetUrl } from "../../api";
 import { PublicHeader } from "../../components/public/PublicHeader/PublicHeader";
+import { EventArtwork } from "../../components/ui/EventArtwork/EventArtwork";
 import { MarkdownContent } from "../../components/ui/MarkdownContent/MarkdownContent";
 import { usePublicEvent } from "../../hooks/usePublicEvent";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -60,7 +60,7 @@ export function EventPage() {
             {event.summary && <p className={styles.summary}>{event.summary}</p>}
             {participants && <p className={styles.heroParticipants}><span>{text.participants}:</span> {participants}</p>}
           </div>
-          {event.image_path ? <img className={styles.image} src={apiAssetUrl(event.image_path)} alt="" /> : <div className={styles.artwork} aria-hidden="true"><span /><span /><span /></div>}
+          <EventArtwork className={styles.heroArt} seed={event.id} imagePath={event.image_path} />
         </section>
         <section className={styles.body}>
           <article className={styles.description}>

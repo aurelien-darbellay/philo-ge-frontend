@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
-import { apiAssetUrl } from "../../../api";
+import { EventArtwork } from "../../ui/EventArtwork/EventArtwork";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
 import type { PublicEvent } from "../../../types";
 import { programmeEventListText } from "./ProgrammeEventList.text";
 import styles from "./ProgrammeEventList.module.css";
-
-const artworkVariants = [styles.artworkRed, styles.artworkBlue, styles.artworkGrey, styles.artworkLight] as const;
 
 export function ProgrammeEventList({ events }: { events: PublicEvent[] }) {
   const text = useText(programmeEventListText);
@@ -34,9 +32,7 @@ export function ProgrammeEventList({ events }: { events: PublicEvent[] }) {
             <span className={styles.time}>{timeFormatter.format(startsAt)}</span>
           </time>
           <div className={styles.visual}>
-            {event.image_path
-              ? <img src={apiAssetUrl(event.image_path)} alt="" />
-              : <span className={`${styles.artwork} ${artworkVariants[event.id % artworkVariants.length]}`}><i /><i /></span>}
+            <EventArtwork seed={event.id} imagePath={event.image_path} />
           </div>
           <div className={styles.content}>
             {event.status === "cancelled" && <div className={styles.badges}><span className={styles.cancelled}>{text.cancelled}</span></div>}

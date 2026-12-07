@@ -276,3 +276,17 @@ The member entry remains available in the footer. At narrow widths, use the
 accessible collapsible menu and allow the institutional name to wrap.
 The About link targets the homepage association section below the sticky header.
 The Nous soutenir link opens the support page at `/nous-soutenir`.
+
+## Event artwork
+
+Event imagery is centralized in the shared `EventArtwork` component
+(`src/components/ui/EventArtwork/`). Use it wherever an event's illustration
+is shown (Programme cards, archive event rows, cycle page cards, event detail
+hero). The component renders the stored image with `object-fit: contain`
+inside a `4 / 5` frame, or, when no image is stored, a decorative fallback
+drawn from motif tokens. The fallback is generated deterministically from the
+event id through a hash mix, so one event shows the same artwork on every
+page while different events get varied, non-sequential compositions. Pages
+control only the container width; the aspect ratio and artwork stay shared.
+The homepage featured poster keeps its own approved treatment and does not
+use this component.

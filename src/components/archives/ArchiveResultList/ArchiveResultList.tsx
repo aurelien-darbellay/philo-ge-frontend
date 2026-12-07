@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { apiAssetUrl } from "../../../api";
+import { EventArtwork } from "../../ui/EventArtwork/EventArtwork";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
@@ -32,7 +33,7 @@ function EventRow({ event }: { event: PublicEvent }) {
       {event.status === "cancelled" && <span className={styles.cancelled}>{text.cancelled}</span>}
       <Link className={styles.details} to={`/evenements/${event.id}`}>{text.details}<span aria-hidden="true"> →</span></Link>
     </div>
-    <div className={styles.visual}>{event.image_path ? <img src={apiAssetUrl(event.image_path)} alt="" /> : <div className={styles.fallback} aria-hidden="true" />}</div>
+    <div className={styles.visual}><EventArtwork seed={event.id} imagePath={event.image_path} /></div>
   </article>;
 }
 
@@ -47,7 +48,7 @@ function CycleRow({ cycle }: { cycle: PublicCycle }) {
       {cycle.status === "cancelled" && <span className={styles.cancelled}>{text.cancelled}</span>}
       <Link className={styles.details} to={`/cycles/${cycle.id}`}>{text.details}<span aria-hidden="true"> →</span></Link>
     </div>
-    <div className={styles.visual}>{cycle.image_path ? <img src={apiAssetUrl(cycle.image_path)} alt="" /> : <div className={`${styles.fallback} ${styles.cycleFallback}`} aria-hidden="true" />}</div>
+    <div className={styles.visual}>{cycle.image_path ? <img className={styles.cycleImage} src={apiAssetUrl(cycle.image_path)} alt="" /> : <div className={`${styles.fallback} ${styles.cycleFallback}`} aria-hidden="true" />}</div>
   </article>;
 }
 

@@ -1,0 +1,47 @@
+.artwork { width: 100%; max-width: 12rem; aspect-ratio: 1 / 1.414; position: relative; overflow: hidden; background: var(--color-surface); }
+.artwork.withImage { aspect-ratio: auto; background: transparent; }
+.artwork img { width: 100%; height: auto; display: block; }
+
+.bgRed { background: var(--color-motif-red); }
+.bgBlue { background: var(--color-motif-blue); }
+.bgGrey { background: var(--color-motif-grey); }
+.bgLight { background: var(--color-surface-muted); }
+
+.bar { position: absolute; background: var(--color-ink); }
+.barHLeft { width: 65%; height: var(--space-3); left: 0; bottom: 24%; }
+.barHRight { width: 52%; height: var(--space-3); right: 0; bottom: 30%; }
+.barVLeft { width: var(--space-3); height: 72%; left: 24%; bottom: 0; }
+
+.dot { position: absolute; width: var(--space-4); aspect-ratio: 1; border-radius: 50%; background: var(--color-background); }
+.dotLarge { width: var(--space-6); }
+.dotTopRight { right: 15%; top: 20%; }
+.dotTopLeft { left: 12%; top: 16%; }
+.dotMidRight { right: 8%; top: 42%; }
+
+.extra { width: 14%; height: var(--space-2); position: absolute; left: 6%; bottom: 10%; background: var(--color-ink); }
+
+.bgRed .bar { background: var(--color-ink); }
+.bgRed .dot { background: var(--color-background); }
+.bgRed .extra { background: var(--color-motif-blue); }
+.bgBlue .bar { background: var(--color-motif-red); }
+.bgBlue .dot { background: var(--color-ink); }
+.bgBlue .extra { background: var(--color-ink); }
+.bgGrey .bar { background: var(--color-motif-blue); }
+.bgGrey .dot { background: var(--color-motif-red); }
+.bgGrey .extra { background: var(--color-ink); }
+.bgLight .bar { background: var(--color-motif-red); }
+.bgLight .dot { background: var(--color-motif-blue); }
+.bgLight .extra { background: var(--color-motif-blue); }
+
+.bgRed .bar.shapeAlt { background: var(--color-motif-blue); }
+.bgRed .dot.shapeAlt { background: var(--color-ink); }
+.bgRed .extra.shapeAlt { background: var(--color-ink); }
+.bgBlue .bar.shapeAlt { background: var(--color-ink); }
+.bgBlue .dot.shapeAlt { background: var(--color-motif-red); }
+.bgBlue .extra.shapeAlt { background: var(--color-motif-red); }
+.bgGrey .bar.shapeAlt { background: var(--color-motif-red); }
+.bgGrey .dot.shapeAlt { background: var(--color-motif-blue); }
+.bgGrey .extra.shapeAlt { background: var(--color-motif-blue); }
+.bgLight .bar.shapeAlt { background: var(--color-motif-blue); }
+.bgLight .dot.shapeAlt { background: var(--color-motif-red); }
+.bgLight .extra.shapeAlt { background: var(--color-ink); }
