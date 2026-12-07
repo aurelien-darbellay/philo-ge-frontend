@@ -4,13 +4,7 @@
 .posterColumn { display: grid; gap: var(--space-8); align-content: start; }
 .typeLabel { margin: 0; color: var(--color-text-muted); text-align: right; line-height: 1; }
 .typeLabel, .meta { font-size: var(--font-size-md); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
-.poster { aspect-ratio: 4 / 5; position: relative; overflow: hidden; background: var(--color-motif-red); color: var(--color-ink); }
-.posterDates { position: absolute; top: var(--space-5); left: var(--space-5); display: grid; gap: var(--space-4); font-family: var(--font-heading); font-size: clamp(var(--font-size-xl), 3.5vw, var(--font-size-section)); line-height: 0.9; letter-spacing: -0.04em; }
-.posterDateSeparator { justify-self: center; line-height: 0.5; }
-.posterLine { position: absolute; width: 72%; height: 0.8rem; left: 0; bottom: 22%; background: var(--color-motif-blue); }
-.posterDot { position: absolute; width: 1rem; aspect-ratio: 1; right: 14%; top: 22%; border-radius: 50%; background: var(--color-ink); }
-.posterImage { width: min(100%, 18rem); max-width: 18rem; aspect-ratio: auto; justify-self: center; background: var(--color-surface); }
-.posterImage img { width: 100%; height: auto; display: block; }
+.posterArt { width: 100%; max-width: 18rem; justify-self: center; }
 .content { padding-top: 0; }.meta { margin-bottom: clamp(var(--space-6), 4vw, var(--space-12)); display: block; text-align: left; color: var(--color-text-muted); line-height: 1; }
 .content h2 { max-width: 12ch; margin-bottom: var(--space-8); font-family: var(--font-heading); font-size: var(--font-size-section); font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; }
 .cyclerow { margin: calc(var(--space-8) / 4 * -1) 0 var(--space-4); }
@@ -19,5 +13,5 @@
 .details dt { font-weight: 400; }
 .speaker { font-size: var(--font-size-lg); }
 .action { width: fit-content; display: flex; gap: var(--space-8); padding-bottom: var(--space-2); border-bottom: 1px solid currentColor; color: inherit; font-size: var(--font-size-sm); text-decoration: none; }
-@media (max-width: 60rem) { .inner { grid-template-columns: 1fr 1.4fr; }.poster { max-width: 24rem; } }
-@media (max-width: 47.5rem) { .inner { grid-template-columns: 1fr; }.poster { width: min(78%, 20rem); margin-top: 0; }.meta { margin-bottom: var(--space-8); }.content h2 { max-width: none; } }
+@media (max-width: 60rem) { .inner { grid-template-columns: 1fr 1.4fr; }.posterArt { max-width: 24rem; } }
+@media (max-width: 47.5rem) { .inner { grid-template-columns: 1fr; }.posterArt { width: min(78%, 20rem); margin-top: 0; }.meta { margin-bottom: var(--space-8); }.content h2 { max-width: none; } }

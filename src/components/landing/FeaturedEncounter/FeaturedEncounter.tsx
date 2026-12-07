@@ -1,4 +1,3 @@
-import { apiAssetUrl } from "../../../api";
 import { Link } from "react-router-dom";
 import { featuredFromHighlight, useFeaturedContent } from "../../../hooks/useFeaturedContent";
 import { useLanguage } from "../../../i18n/LanguageContext";
@@ -6,6 +5,7 @@ import { languageLocales } from "../../../i18n/textMap";
 import { useText } from "../../../i18n/useText";
 import { featuredEncounterText } from "./FeaturedEncounter.text";
 import { CycleBadge } from "../../ui/CycleBadge/CycleBadge";
+import { EventArtwork } from "../../ui/EventArtwork/EventArtwork";
 import styles from "./FeaturedEncounter.module.css";
 
 function formatDate(value: string, locale: string, includeTime = false): string {
@@ -15,13 +15,6 @@ function formatDate(value: string, locale: string, includeTime = false): string 
     year: "numeric",
     ...(includeTime ? { hour: "2-digit", minute: "2-digit" } : {}),
   }).format(new Date(value));
-}
-
-function formatPosterDate(value: string): string {
-  const date = new Date(value);
-  const day = date.getUTCDate().toString().padStart(2, "0");
-  const month = (date.getUTCMonth() + 1).toString().padStart(2, "0");
-  return `${day}.${month}.${date.getUTCFullYear()}`;
 }
 
 export function FeaturedEncounter() {
@@ -40,7 +33,6 @@ export function FeaturedEncounter() {
   let description: string | null;
   let date: string;
   let details: { label: string; speaker: boolean }[];
-  let posterDates: string[];
 
   if (featured.kind === "cycle") {
     const cycle = featured.value;
@@ -53,9 +45,6 @@ export function FeaturedEncounter() {
     details = speakers.length > 0
       ? [{ label: speakers.join(", "), speaker: true }]
       : [{ label: `${cycle.events.length} ${text.events}`, speaker: false }];
-    posterDates = [cycle.starts_on ?? cycle.created_at, cycle.ends_on]
-      .filter((value): value is string => value !== null)
-      .map(formatPosterDate);
   } else {
     const event = featured.value;
     description = event.summary || event.description;
@@ -64,7 +53,6 @@ export function FeaturedEncounter() {
       { label: event.speakers.map((speaker) => speaker.name).join(", "), speaker: true },
       { label: event.venue.name || (event.venue.online_url ? text.online : ""), speaker: false },
     ].filter((detail) => detail.label !== "");
-    posterDates = [formatPosterDate(event.starts_at)];
   }
   const kindLabel = featuredFromHighlight(featured) ? text.highlighted : text.next;
   const featuredCycle = featured.kind === "event" ? featured.value.cycle : null;
@@ -74,21 +62,7 @@ export function FeaturedEncounter() {
       <div className={styles.inner}>
         <div className={styles.posterColumn}>
           <p className={styles.typeLabel}>{kindLabel}</p>
-          {imagePath ? (
-            <div className={`${styles.poster} ${styles.posterImage}`}>
-              <img src={apiAssetUrl(imagePath)} alt="" />
-            </div>
-          ) : (
-            <div className={styles.poster} aria-hidden="true">
-              <span className={styles.posterDates}>
-                <span>{posterDates[0]}</span>
-                {posterDates.length > 1 && <span className={styles.posterDateSeparator}>-</span>}
-                {posterDates.length > 1 && <span>{posterDates[1]}</span>}
-              </span>
-              <span className={styles.posterLine} />
-              <span className={styles.posterDot} />
-            </div>
-          )}
+          <EventArtwork seed={featured.value.id} imagePath={imagePath} className={styles.posterArt} />
         </div>
         <article className={styles.content}>
           <div className={styles.meta}><time>{date}</time></div>

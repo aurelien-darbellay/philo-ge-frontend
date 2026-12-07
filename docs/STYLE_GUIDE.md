@@ -288,5 +288,5 @@ drawn from motif tokens. The fallback is generated deterministically from the
 event id through a hash mix, so one event shows the same artwork on every
 page while different events get varied, non-sequential compositions. Pages
 control only the container width; the aspect ratio and artwork stay shared.
-The homepage featured poster keeps its own approved treatment and does not
-use this component.
+This includes the homepage featured panel, which sizes the shared component
+to the poster column so a featured event looks the same as on its detail page.
