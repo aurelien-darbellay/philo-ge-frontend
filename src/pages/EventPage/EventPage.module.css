@@ -20,6 +20,8 @@
 .speakerBio { margin-top: var(--space-12); font-size: var(--font-size-lg); line-height: 1.7; }
 .speakerBioHeading { margin: 0 0 var(--space-2); }
 .speakerBioHeading strong { font-weight: 700; }
+.gallery { width: min(100%, var(--page-width)); margin-inline: auto; padding: var(--space-8) var(--page-gutter) var(--space-12); border-top: 1px solid var(--color-border); }
+.gallery h2 { margin: 0 0 var(--space-6); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: 400; letter-spacing: var(--letter-spacing-label); text-transform: uppercase; }
 .state { min-height: 100vh; display: grid; align-content: center; gap: var(--space-5); }
 .state h1 { font-family: var(--font-heading); font-size: var(--font-size-section); }
 .state p { color: var(--color-text-muted); }

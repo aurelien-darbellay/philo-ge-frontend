@@ -16,6 +16,7 @@ export const eventPageText = defineTextMap({
     address: "Adresse",
     online: "En ligne",
     cycle: "Cycle",
+    gallery: "Galerie",
   },
   de: {
     brand: "Genfer Philosophische Gesellschaft — Startseite",
@@ -32,6 +33,7 @@ export const eventPageText = defineTextMap({
     address: "Adresse",
     online: "Online",
     cycle: "Zyklus",
+    gallery: "Galerie",
   },
   it: {
     brand: "Gruppo Ginevrino di Filosofia — home",
@@ -48,6 +50,7 @@ export const eventPageText = defineTextMap({
     address: "Indirizzo",
     online: "Online",
     cycle: "Ciclo",
+    gallery: "Galleria",
   },
   en: {
     brand: "Geneva Philosophy Group — home",
@@ -64,5 +67,6 @@ export const eventPageText = defineTextMap({
     address: "Address",
     online: "Online",
     cycle: "Cycle",
+    gallery: "Gallery",
   },
 });

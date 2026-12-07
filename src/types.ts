@@ -131,6 +131,12 @@ export type EventSpeaker = {
   display_order: number;
 };
 
+export type EventImage = {
+  id: number;
+  image_path: string;
+  display_order: number;
+};
+
 export type PublicEvent = {
   id: number;
   cycle: { id: number; title: string; slug: string; status: ContentStatus } | null;
@@ -146,6 +152,7 @@ export type PublicEvent = {
   venue: { name: string | null; address: string | null; online_url: string | null };
   image_path: string | null;
   speakers: EventSpeaker[];
+  images: EventImage[];
   published_at: string | null;
   created_at: string;
   updated_at: string;
@@ -157,6 +164,11 @@ export type EventSpeakerInput = {
   affiliation: string | null;
   biography: string | null;
   image_path: string | null;
+  display_order: number;
+};
+
+export type EventImageInput = {
+  image_path: string;
   display_order: number;
 };
 
@@ -173,6 +185,7 @@ export type EventInput = {
   online_url: string | null;
   image_path: string | null;
   speakers: EventSpeakerInput[];
+  images: EventImageInput[];
 };
 
 export type AdminCycleSummary = {

@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { PublicHeader } from "../../components/public/PublicHeader/PublicHeader";
 import { EventArtwork } from "../../components/ui/EventArtwork/EventArtwork";
+import { EventGallery } from "../../components/ui/EventGallery/EventGallery";
 import { MarkdownContent } from "../../components/ui/MarkdownContent/MarkdownContent";
 import { usePublicEvent } from "../../hooks/usePublicEvent";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -83,6 +84,12 @@ export function EventPage() {
             </dl>
           </aside>
         </section>
+        {event.images.length > 0 && (
+          <section className={styles.gallery} aria-labelledby="event-gallery">
+            <h2 id="event-gallery">{text.gallery}</h2>
+            <EventGallery images={event.images} />
+          </section>
+        )}
       </main>
     </div>
   );
