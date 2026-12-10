@@ -53,6 +53,7 @@ const dateValue = (date: Date) => {
   return `${year}-${month}-${day}`;
 };
 
+const rangeFrom = "1950-01-01";
 const today = new Date();
 const fiveYearsFromToday = new Date(today);
 fiveYearsFromToday.setFullYear(fiveYearsFromToday.getFullYear() + 5);
@@ -79,7 +80,7 @@ export function AdminEventFormPage() {
 
   useEffect(() => {
     let active = true;
-    const loadCycles = api.adminCycles(dateValue(today), dateValue(fiveYearsFromToday)).then(({ cycles: value }) => { if (active) setCycles(value); });
+    const loadCycles = api.adminCycles(rangeFrom, dateValue(fiveYearsFromToday)).then(({ cycles: value }) => { if (active) setCycles(value); });
     const loadLibrary = api.mediaImages().then(({ images: value }) => { if (active) setLibraryImages(value); }).catch(() => {});
     const loadEvent = id === null ? Promise.resolve() : api.adminEvent(id).then(({ event }) => {
       if (!active) return;
